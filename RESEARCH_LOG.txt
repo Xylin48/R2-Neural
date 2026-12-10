@@ -63,3 +63,28 @@ reacquisition. All assertions passed, exit 0. No actual model inference.
 Single-writer checkout-local acquisition is the initial contract;
 concurrent acquisition and crash-durable filesystem guarantees are
 not established. No changes to the R2-3PO repository.
+
+10 December 2026 — Portable split-file repository mirror
+Creator proposed splitting checkpoint files like files on FAT32 media.
+Added workspace/mirror.py (c4559314aceb5b6b75537a70c1fa48325718ec5e)
+and workspace/test_mirror.py (80b2ad3561b02094bb9a971eb4a9797582d65f0c).
+Default 8 MiB ordinary binary parts, manifest for every model snapshot
+file, per-part SHA-256, reconstructed file SHA-256, independent pinned
+weight SHA-256, staged pack/restore, no overwrite of differing existing
+cache. The earlier LFS-only assumption for an unsplit file is superseded
+by this optional ordinary-Git mirror strategy.
+
+Executed locally: python -m unittest -v test_mirror
+8 tests passed, exit 0. Git blob identities of executed source:
+acquire.py 5f69e448a19b396081deabaca9fb2cd2fbeb7a2b
+mirror.py 223ff372a097d7f19ee9d22a506ce5e531cc22a0
+test_mirror.py 5b0c922a20984ccfa15c91287208687f98c458ad
+All match the repository. Synthetic fixtures exercised byte-exact
+roundtrip including ancillary files, repeat restore, missing/extra/
+corrupt parts, reordered manifest, wrong independent upstream digest,
+preservation of an existing invalid cache, duplicate pack rejection,
+and default 8 MiB plus 17-byte final chunk. No real weights tested.
+DNS lookup of huggingface.co still failed; a direct pinned configuration
+URL also remained unavailable through the web/download route. No
+upstream bytes or real mirror committed. Public redistribution review
+and actual remote binary transfer remain pending. No R2-3PO changes.
