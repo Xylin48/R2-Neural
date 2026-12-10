@@ -1,0 +1,28 @@
+R2-NEURAL — READ FIRST
+10 December 2026 | Initial design
+
+This is an independent research and engineering project, not a new branch
+of the R2 cognitive integration update. Its purpose is to make R2's
+native architecture the principal cognitive system while supplying it
+with small, already-trained neural capabilities.
+
+Read README.md and docs/workbook/R2_NEURAL_VOLUME_I.txt followed by
+R2_NEURAL_VOLUME_II.txt. Keep design proposals separate from verified
+results. The initial model selection is deliberately open. Do not assume
+that a small parameter count implies limited factual knowledge.
+
+The existing R2-3PO implementation and its five-volume workbook remain
+authoritative for native ownership, persistence and compatibility.
+Inspect actual interfaces before integration; do not copy or replace
+the existing memory engine. Do not modify the active R2 branch during
+the independent research phase. Do not deploy to the robot without
+separate authorization.
+
+Record each completed experiment in an append-only research log, with
+model artifact and license, version, configuration, fixture, commands,
+measurements, failure cases and limitations. Work on verified
+capabilities rather than scripted demonstration answers. Public
+repository: never commit personal conversations, native databases,
+camera recordings, credentials or proprietary model weights.
+
+Initial design documents are not implementation or benchmark evidence.
