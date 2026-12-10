@@ -1,0 +1,44 @@
+R2-NEURAL — RESEARCH LOG
+10 December 2026 — Research pass 01
+
+Source review: Volume III; source URLs, candidate model cards,
+nominal sizes, reported training regimes and limitations, CPU/GPU
+compatibility, proposed evaluation order. No model selection.
+
+Executed experiment: experiments/vision_primitives.py
+Commit: 257092d185d05afd86832a4543daaa558339c5e5
+SHA256 of locally executed source:
+ff97ce798485f2169e18d245dc920fe18ca7fe82f7a45adb0253bebd79b112cc
+Command: python experiments/vision_primitives.py
+Equivalent command run against identical local source in /tmp.
+Environment: x86_64 research container; OpenCV 4.13.0, NumPy 2.3.5.
+Not the R2 target machine; no physical camera or GPU use required.
+Input: synthetic 128x96 BGR uint8 frames, one 20x20 red rectangle.
+Observed bbox: [20,30,20,20] -> [32,30,20,20].
+Observed areas: 400 pixels each.
+Observed centroids: [29.5,39.5] -> [41.5,39.5].
+Changed pixels: 480. Centroid delta: +12 horizontal, 0 vertical.
+Blank frame and green rectangle: no red regions detected.
+Invalid grayscale frame: rejected.
+All assertions passed; process exit code 0.
+
+Scope: deterministic feature measurement only, not pretrained vision,
+object recognition, tracking, perception integration, or real-camera
+performance. Fixture-specific threshold; no robustness claim.
+This only exercises a small prerequisite of Volume II N11.
+
+Environment inspection: torch, cv2, huggingface_hub, safetensors
+discoverable; transformers and onnxruntime not installed. No local
+Hugging Face or torch checkpoint cache found. Hugging Face DNS
+resolution failed. No pretrained inference executed or artifact hash
+obtained. No target platform benchmark conducted.
+
+Decision: evaluate TinyStories and BabyLM first for the low-knowledge
+hypothesis, SmolLM2 135M/360M as instruction-following comparators;
+investigate MobileNetV3 Small and DINO ViT-S/16 for visual features
+alongside deterministic processing. CPU-first baseline, investigate
+AVX-compatible builds and CUDA 12.x sm_61 support. All provisional.
+
+Next: pin reviewed model artifacts and compatible reference runtime,
+create repeatable language qualification harness, run actual candidates.
+Keep the original R2 repository untouched.
