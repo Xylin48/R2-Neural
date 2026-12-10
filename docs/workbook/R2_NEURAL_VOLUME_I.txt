@@ -1,0 +1,149 @@
+=======================================================================
+R2-NEURAL — VOLUME I
+FOUNDATION ARCHITECTURE AND DESIGN REQUIREMENTS
+=======================================================================
+10 December 2026 | Initial proposal
+
+01. PURPOSE AND DISTINCTION
+
+The project is not simply an attempt to build a smaller general-purpose
+language model. R2's underlying neural components should be lightweight;
+his accumulated intelligence may grow through the native architecture.
+Use already-trained components as starting points. Reusing an established
+architecture with entirely random weights would not satisfy this initial
+requirement. Training from scratch is not the baseline plan.
+
+Language, perception and inference are capabilities. A pretrained
+association, an acquired fact, an observation, and an interpretation
+are different epistemic objects. The neural foundation must not be
+treated as the authoritative source of R2's experiential history.
+
+02. FUNCTIONAL RESPONSIBILITIES
+
+Language: comprehend English, resolve references with supplied context,
+express thoughts and uncertainty, parse ordinary requests, generate
+coherent prose. Basic meaning inevitably entails some world knowledge.
+
+Vision: process camera frames for basic perceptual features, spatial
+relationships, objects and changes as supported by the selected model.
+Report uncertainty and observable attributes separately from inferred
+object identity. Do not treat a caption as a verified event.
+
+Reasoning: use supplied premises, compare evidence, identify ambiguity,
+form hypotheses, compose questions and interpret relationships.
+Deterministic operations should remain native where appropriate.
+No independent authority to execute arbitrary actions or shell commands.
+
+R2 native architecture: durable records, owner/revision identity,
+retrieval, attention, cognitive cache, episodes, associations,
+prospective memory, decisions and actual authorized actions.
+Do not duplicate these responsibilities in a second memory engine.
+
+03. CANDIDATE HYBRID ARCHITECTURE
+
+  Native sensory owner -> observed input
+       |
+       v
+  Bounded perception/language adapter
+       |
+       v
+  R2 native context and cognitive coordination
+       |                         ^
+       v                         |
+  Selected neural reasoning      |
+       |                         |
+       v                         |
+  Typed proposed interpretation  |
+       |                         |
+       v                         |
+  Existing R2 validation / persistence / decision
+       |
+       v
+  Actual observation or authorized outcome -> native owner
+
+The arrows are illustrative, not a requirement that every event
+invokes each neural component. Retain native owner scheduling,
+cancellation and control. Do not mistake a generated claim for a
+completed native operation.
+
+A candidate internal adapter may expose language encode/generate,
+perception, structured interpretation, capability inspection and
+cancellation. Determine actual signatures only after studying R2's
+existing inference and sensory interfaces. Native C interface is the
+integration target; the independent experimental harness may use
+other languages if justified. Do not assume a new permanent worker or
+separate process is required.
+
+04. KNOWLEDGE SEPARATION
+
+Do not promise perfect removal of pretrained facts from a model's
+weights. Language and conceptual associations are entangled.
+Small models can also memorize names, stories and factual claims.
+Investigate already-trained components with narrow training scope,
+and practical control of the boundary between neural associations
+and source-backed knowledge.
+
+Distinguish at least:
+  native observed event;
+  external sourced information;
+  retained acquired knowledge;
+  attributed interpretation or hypothesis;
+  unsupported pretrained association;
+  unknown or unavailable information.
+
+A response grounded in a retrieved source must preserve its actual
+attribution. Unsupported statements must not be silently promoted to
+R2's knowledge store. Evaluation must test conflicting supplied
+evidence and unsupported autobiographical questions, not merely
+whether the model can follow a prompt saying to ignore its training.
+A model may provide a plausible interpretation while lacking
+evidence; preserve that distinction.
+
+05. TARGET MACHINE AND EXECUTION
+
+Initial target: Intel Core i5-3470, NVIDIA GTX 1050 Ti (4 GB VRAM),
+approximately 16 GB host RAM and Linux. Confirm actual available
+resources and device/driver/runtime support before choosing a backend.
+The target is not a training workstation assumption.
+
+Measure weight storage, quantization, context memory, inference
+scratch space, camera preprocessing, runtime overhead and peak
+combined CPU/GPU use. Do not allocate all VRAM to neural inference
+without accounting for native display and device activity.
+Compare CPU and GPU execution, model residency, sequential loading
+and coexistence with R2's existing workloads. No speed or fit is
+guaranteed by parameter count or weight size alone.
+
+Prefer small bounded interfaces and actual measurements. A compact
+model that cannot resolve references or express uncertainty is not a
+successful replacement merely because it is fast. Conversely, adding
+a larger model to solve every failure would defeat the design goal.
+
+06. COMPATIBILITY AND MIGRATION
+
+The existing R2-3PO project remains intact. Preserve all original
+records, identities, source ownership, startup behavior, context
+continuity and native permissions. Use its cognitive integration
+workbooks to determine what is already implemented.
+
+Develop an isolated adapter/harness, then compare to the current
+language/vision split using synthetic fixtures. Do not replace the
+deployed models until compatibility and behavior are verified and
+the creator authorizes integration. A different output format or
+model vocabulary must not require rebuilding R2's memories.
+
+07. NON-GOALS AND OPEN QUESTIONS
+
+No new generic chatbot, no fabricated learned biography, no mandatory
+from-scratch training, no automatic integration of the other repo,
+no public release of personal sensory data. This is not a claim of
+consciousness or a complete biological brain theory.
+
+Open: which pretrained components are suitable; how much factual
+association is embedded in each; which model capabilities overlap;
+whether a text generator plus a separate encoder is preferable;
+which runtime can operate on the target; how much contextual evidence
+fits in practice; how to evaluate reliable learning and revision.
+
+Proceed to Volume II before making model or implementation decisions.
+=======================================================================
