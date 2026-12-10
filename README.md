@@ -20,8 +20,11 @@ The model foundation is deliberately lightweight; the resulting system is not ne
 2. [Volume I: Foundation architecture](docs/workbook/R2_NEURAL_VOLUME_I.txt) — requirements and candidate engineering structure.
 3. [Volume II: Model discovery and experiments](docs/workbook/R2_NEURAL_VOLUME_II.txt) — research protocol, model qualification and integration tests.
 
+4. [Volume III: Initial model and hardware research](docs/workbook/R2_NEURAL_VOLUME_III.txt) — source-backed provisional candidates and execution constraints.
+5. [Research log](RESEARCH_LOG.txt) — recorded results and limitations.
+
 ## Status
 
-Initial design and research planning. No selected weights, functioning engine, benchmark results, model training, or deployment claims yet. Implementation begins with model/runtime discovery and an independent test harness.
+Initial source research completed; one deterministic synthetic vision probe passed. No selected weights, pretrained inference results, functioning engine, target hardware benchmark, model training, or deployment claims yet. Next: qualified model artifacts and independent evaluation harness.
 
 This repository is separate from the ongoing R2-3PO cognitive integration project. Existing R2 work continues independently. No automatic synchronization or integration is authorized.
