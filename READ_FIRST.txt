@@ -7,7 +7,8 @@ native architecture the principal cognitive system while supplying it
 with small, already-trained neural capabilities.
 
 Read README.md and docs/workbook/R2_NEURAL_VOLUME_I.txt followed by
-R2_NEURAL_VOLUME_II.txt. Keep design proposals separate from verified
+R2_NEURAL_VOLUME_II.txt and R2_NEURAL_VOLUME_III.txt. Read the
+RESEARCH_LOG.txt for actual experiments. Keep design proposals separate from verified
 results. The initial model selection is deliberately open. Do not assume
 that a small parameter count implies limited factual knowledge.
 
