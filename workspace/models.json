@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "candidates": {
+    "tinystories-8m": {
+      "repo": "roneneldan/TinyStories-8M",
+      "revision": "8612e3b15c66ffa94eaa6ee0de5c96edd2d630af",
+      "weights": "pytorch_model.bin",
+      "sha256": "22c355bfabebc1f6c861b3f5d7a801e96c7f6da4af4bb0f7780096ab82ea6716",
+      "files": [
+        "config.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "readme.md",
+        "pytorch_model.bin"
+      ],
+      "license": "redistribution not yet reviewed",
+      "format": "pytorch",
+      "purpose": "restricted-language research"
+    },
+    "smollm2-135m": {
+      "repo": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "revision": "83212e1e2b3cfd6958f3707877bb878945dea8ee",
+      "weights": "model.safetensors",
+      "sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "config.json",
+        "generation_config.json",
+        "merges.txt",
+        "special_tokens_map.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json",
+        "model.safetensors"
+      ],
+      "license": "Apache-2.0 (upstream card)",
+      "format": "safetensors",
+      "purpose": "instruction-capability comparator"
+    }
+  }
+}
