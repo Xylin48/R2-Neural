@@ -1,0 +1,121 @@
+=======================================================================
+R2-NEURAL — VOLUME II
+MODEL DISCOVERY, QUALIFICATION AND EXPERIMENTS
+=======================================================================
+10 December 2026 | Proposed research protocol
+
+01. DISCOVERY
+
+Investigate existing pretrained language generators, recurrent or
+transformer-based small language models, semantic encoders, and
+lightweight image feature/object/perception models. Consider narrow
+English training and older architectures where useful. Components may
+come from different families; do not assume neural weights are
+interchangeable. Combining mechanisms at an interface is different
+from merging incompatible parameter tensors.
+
+For each candidate consult original model card, weights, published
+architecture, training description, license, supported runtime and
+quantization method. Record source URL, release date, exact revision,
+artifact hash, parameter count, context constraints, platform support
+and reported limitations. Unknown training provenance remains unknown.
+Do not download or commit weights until licensing and storage choices
+are reviewed. Record verified facts separately from vendor claims.
+
+02. BASELINE
+
+Construct a reproducible offline harness with explicit model adapters,
+synthetic context, deterministic seeds when supported, bounded requests
+and captured outputs. Use synthetic images or appropriately licensed
+fixtures, not real personal camera recordings. Verify that the current
+R2 model interfaces can be represented without modifying R2.
+
+Begin by measuring candidate capabilities individually. Then evaluate
+the combined system. Record whether an output is produced by a
+neural component, a deterministic native operation, or a supplied
+knowledge record. A fixture that directly supplies the answer does
+not prove independent reasoning. No fixed-answer demo substitutions.
+
+03. QUALIFICATION MATRIX (PROPOSED, UNEXECUTED)
+
+N01 English comprehension: ordinary statements, questions, negation.
+N02 Language generation: coherent concise explanation in English.
+N03 Reference resolution: two-turn context with ambiguous pronouns.
+N04 Supplied premise reasoning: simple novel relational problems.
+N05 Uncertainty: missing premise, ambiguity, conflicting evidence.
+N06 Unsupported personal history: no invented experiential memory.
+N07 Knowledge acquisition: synthetic new fact becomes retrievable
+    through the native-style source interface, not parameter training.
+N08 Reversal: supply corrected source revision; distinguish historical
+    understanding from current evidence.
+N09 Counterfactual history: identical model with two different actual
+    evidence sequences produces appropriately different conclusions.
+N10 Pretrained association probe: assess factual recall without
+    supplied evidence, and record contamination/unsupported claims.
+N11 Visual primitives: shape, color, spatial relation and movement
+    across frames where the component supports them.
+N12 Vision uncertainty: occlusion, poor lighting, ambiguous object.
+N13 Cross-modal grounding: describe supplied frame and source identity
+    without generating an unrelated imagined observation.
+N14 Continuation and cancellation: bounded request state, interruption,
+    restart, no stale output committed to a newer request.
+N15 Interface integration: malformed outputs and invalid structure do
+    not create learned facts or authorized action receipts.
+N16 Resource tests: cold/warm latency, memory peak, throughput,
+    model load/unload costs, combined language and perception load.
+N17 Legacy compatibility: existing native records remain exact;
+    model adapters can be disabled without changing memory format.
+N18 Long-running offline test: memory growth, repeated requests,
+    cancellation, no progressive degradation or unexplained leaks.
+
+No acceptance cases have been executed at initialization.
+
+04. MEASUREMENT RULES
+
+Use identical prompt/fixture conditions for comparisons. Record
+actual input context, output, expected behavior and evaluator criteria.
+Distinguish factual leakage from general language competence. Use
+novel fictional entities for some tests to avoid confusing pretrained
+familiarity with reasoning; keep those fixtures labeled synthetic.
+Report successes and failures across multiple trials. Do not declare
+perfect ignorance because a handful of questions were refused.
+
+Record peak VRAM and host RAM, runtime and driver versions, context
+length, generation settings, quantization, latency and throughput.
+Compare actual quality against a current-system baseline where
+available. No physical robot tests without separate authorization.
+If the test host differs from the target, report that limitation.
+
+05. IMPLEMENTATION ORDER
+
+A. Research and verify actual pretrained candidate artifacts.
+B. Establish a portable independent adapter and test harness.
+C. Measure language and vision capabilities separately.
+D. Compare combined small-component architectures and ground outputs
+   in attributed external/native-style records.
+E. Refine knowledge separation and failure handling with real tests.
+F. Inspect R2 interfaces and design a compatibility adapter without
+   rewriting its cognitive architecture.
+G. Evaluate an offline integrated fixture, document migration and
+   rollback, and obtain creator approval before any deployment.
+
+No model family, runtime, numerical acceptance threshold or final
+integration design is selected at this point. These are open decisions
+to be made from evidence, not placeholder claims of completion.
+
+06. EXPERIMENT LOG TEMPLATE
+
+Date / commit:
+Candidate and artifact revision / license:
+Research question:
+Test environment and exact commands:
+Inputs / fixture provenance:
+Expected and observed outputs:
+Measured resources:
+Pass/fail criteria and result:
+Known limitations and unexpected failures:
+Decision and next experiment:
+
+Preserve unsuccessful experiments. Do not replace a failed result
+with an easier test to create the appearance of progress.
+=======================================================================
