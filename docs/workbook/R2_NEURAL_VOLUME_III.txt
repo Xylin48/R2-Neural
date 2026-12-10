@@ -1,0 +1,259 @@
+=======================================================================
+R2-NEURAL — VOLUME III
+INITIAL MODEL AND HARDWARE RESEARCH
+=======================================================================
+10 December 2026 | Research pass 01 | Provisional candidates
+
+01. RESEARCH QUESTION
+
+Find existing trained components small enough for the target machine,
+with language competence and basic perception rather than broad
+encyclopedic knowledge as the primary design objective. R2's native
+C system remains responsible for persistent cognitive state.
+
+The following findings are from original papers, model cards and
+hardware/runtime documentation. No pretrained weights were downloaded
+or executed in this pass. Candidate selection is not final.
+
+02. LANGUAGE COMPONENTS
+
+L01 — TinyStories-8M and TinyStories-33M, plus Instruct variants.
+Source: Eldan and Li, TinyStories (2023).
+https://www.microsoft.com/en-us/research/publication/tinystories-how-small-can-language-models-be-and-still-speak-coherent-english/
+https://huggingface.co/roneneldan/TinyStories-8M
+https://huggingface.co/roneneldan/TinyStories-33M
+https://huggingface.co/roneneldan/TinyStories-Instruct-8M
+https://huggingface.co/roneneldan/TinyStories-Instruct-33M
+
+The research trains small causal models using generated stories with
+a restricted young-child vocabulary. The paper reports fluent story
+generation even at very small model sizes. Existing trained checkpoints
+make this especially relevant: we need not reproduce pretraining.
+Model names indicate nominal sizes, not a verified tensor count.
+The 33M card declares MIT licensing; confirm every selected variant,
+artifact, tokenizer and redistribution conditions before use.
+The model architecture/configuration and actual files must be inspected
+rather than assumed interchangeable with Llama-format weights.
+Example observed 8M config revision:
+https://huggingface.co/roneneldan/TinyStories-8M/blob/b5c14392fcdc61157a3cf4ab6944e9335e7ad6b3/config.json
+
+Limitation: story continuation is not general dialogue understanding.
+The restricted vocabulary may limit adult English, long context,
+reference resolution, instruction comprehension and reasoning. Even
+synthetic stories contain factual/conceptual associations. Do not
+describe the model as uneducated or blank. Evaluate base and Instruct
+variants separately using suitable input formatting, then compare.
+This is the first low-knowledge-oriented experimental family.
+
+L02 — BabyLM GPT-BERT causal-focus strict-small baseline (2025).
+https://huggingface.co/BabyLM-community/babylm-baseline-10m-gpt-bert-causal-focus
+Model card: 31M parameters; 10M unique training words, 100M total
+word exposures; causal and masked inference, Apache 2.0.
+The data mix includes ordinary language and factual material, including
+Simple English Wikipedia. It is not a grammar-only foundation.
+The model card explicitly warns that small-data generation will not
+match ordinary large language model performance. Investigate masked
+completion, contextual encoding and constrained generation as separate
+capabilities. Inspect custom architecture code and license; do not
+automatically execute unreviewed repository code. May be more useful
+as a specialist than as the only conversational generator.
+
+L03 — SmolLM2-135M-Instruct.
+https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct
+Pinned reference card:
+https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/blob/8065371cb317383b7a3ea72b72ab5affe24bd30f/README.md
+English-oriented decoder, nominal 135M; model card reports two trillion
+pretraining tokens, instruction tuning and preference optimization,
+Apache 2.0. This is a useful instruction-following comparator, not
+a candidate for the least factual pretraining. The authors report weak
+performance on many reasoning/instruction benchmarks at this size.
+Do not assume its ability to interpret native R2 decision contracts.
+
+L04 — SmolLM2-360M-Instruct.
+https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct
+https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct/blob/5193942854fd5c374c4c8d9532c651b7df79046b/README.md
+Nominal 360M; four trillion training tokens according to the card;
+Apache 2.0. Larger capability comparison, not automatic fallback.
+If it performs better on English tasks, quantify the gain against
+the increase in pretrained associations and execution resources.
+
+Suggested order: TinyStories 8M/33M base and Instruct, BabyLM 31M,
+SmolLM2 135M/360M. Use identical underlying semantic tasks, separately
+appropriate prompt formats, and actual outputs. Do not compare
+story-completion failure to a specially optimized chat prompt without
+noting the difference. Include an explicit ability to abstain in
+tests; never mistake refusal alone for absence of pretrained facts.
+
+03. VISION WITHOUT A GENERAL VISION-LANGUAGE MODEL
+
+V01 — deterministic feature measurements.
+https://docs.opencv.org/4.x/d4/dee/tutorial_optical_flow.html
+Color statistics, local contrast, edges, contours, component geometry
+and inter-frame changes can be computed independently of a neural
+caption generator. Optical flow measures apparent motion, not object
+identity. Camera movement, lighting and occlusion complicate tracking.
+These primitives can provide compact attributed observations to R2
+and avoid asking a neural model to describe every frame.
+
+The first synthetic experiment is implemented in
+experiments/vision_primitives.py. It is a research probe, not a camera
+adapter or an object recognition system. It intentionally measures
+one controlled color and translated rectangle. Its thresholds are
+fixture-specific. See RESEARCH_LOG.txt for the executed result.
+
+V02 — MobileNetV3 Small supervised visual encoder/classifier.
+https://docs.pytorch.org/vision/main/models/generated/torchvision.models.mobilenet_v3_small.html
+The official documented ImageNet weights have 2,542,856 parameters,
+a 9.8 MB file and 0.06 reported GFLOPS; verify actual exported graph
+and resource use. They were trained with object-category labels.
+A classifier head can supply suggestions, but category knowledge is
+already embedded in the encoder. Removing the classifier head does
+not erase that knowledge. Examine intermediate feature representations
+for visual similarity; do not treat labels as acquired personal facts.
+Check original weights/license and export terms before redistribution.
+
+V03 — DINO ViT-S/16 self-supervised feature extraction.
+https://github.com/facebookresearch/dino
+https://github.com/facebookresearch/dino/blob/main/hubconf.py
+The original DINO project supplies a pretrained ViT-S/16 backbone
+(approximately 21M parameters). It learns visual representations
+without class-label supervision during self-supervised training;
+that does not mean it has no learned object concepts. Candidate for
+matching features and separating acquired names from visual similarity.
+The upstream repository includes weights and ONNX export resources;
+confirm exact checkpoint, code/weight licensing and runtime operator
+support before selecting. Prefer small original DINO over assuming
+a newer, larger encoder is necessary. No speed claim is made.
+
+Compare deterministic measurements, supervised features and
+self-supervised features on the same synthetic/licensed visual
+fixtures. Test color/shape under changes in lighting, background,
+viewpoint, occlusion and camera movement. Explicit unknown categories
+and contradictory visual observations are required tests. Store image
+source identities and observed features through existing native
+interfaces when eventual integration is authorized. A familiar
+embedding is evidence for similarity, not proof of identity.
+
+04. HARDWARE AND RUNTIME FINDINGS
+
+Target CPU: Intel Core i5-3470 (Ivy Bridge).
+https://www.intel.com/content/www/us/en/products/sku/68316/intel-core-i53470-processor-6m-cache-up-to-3-60-ghz/specifications.html
+Intel lists SSE4.1, SSE4.2 and AVX. Do not require AVX2, FMA3 or newer
+instruction sets. Inspect actual runtime build flags and CPU detection.
+An AVX2-dependent wheel or library may fail even though a model fits RAM.
+
+Target GPU: GTX 1050 Ti, Pascal, compute capability 6.1.
+https://developer.nvidia.com/cuda/gpus/legacy
+https://developer.nvidia.com/blog/navigating-gpu-architecture-support-a-guide-for-nvidia-cuda-developers
+https://docs.nvidia.com/cuda/archive/13.0.0/cuda-toolkit-release-notes/index.html
+NVIDIA removed offline compilation/library support for Maxwell,
+Pascal and Volta in CUDA Toolkit 13.0. Investigate a compatible
+CUDA 12.x build with sm_61 support, not an arbitrary latest binary.
+Driver compatibility, distro/toolchain support, library dependencies
+and exact GPU configuration remain to be verified. Do not change the
+robot's drivers or installed inference stack during independent work.
+
+Runtime candidates:
+- CPU-first reference evaluation using an audited compatible
+  Transformers/PyTorch environment. This is research tooling, not
+  necessarily the eventual deployment engine.
+- ONNX Runtime offers a C API and CPU execution provider:
+  https://onnxruntime.ai/docs/get-started/with-c.html
+  https://onnxruntime.ai/docs/execution-providers/
+  Check graph conversion, dynamic shapes, cache and tokenizer
+  equivalence, CPU instruction support, exact ORT version and license.
+  An exported neural graph alone does not implement autoregressive
+  generation, tokenization, stopping or multimodal fusion.
+- llama.cpp / ggml for supported compatible decoder architectures:
+  https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md
+  Verify model conversion support per actual architecture, pin a
+  compatible build and compare output against reference. Do not assume
+  GPT-Neo or custom GPT-BERT support simply because SmolLM is supported.
+- Native OpenCV or small direct C/C++ feature routines for deterministic
+  visual work; compare maintenance and performance before deciding.
+
+Weight-size estimates, decimal MB, using nominal parameter count:
+  nominal       FP32          FP16           INT8          ideal 4-bit
+  8M             32            16              8                4
+  31M           124            62             31               15.5
+  33M           132            66             33               16.5
+  135M          540           270            135               67.5
+  360M         1440           720            360              180
+
+These are arithmetic estimates, not artifact sizes or runtime
+benchmarks. Quantization metadata, untied embeddings, tensor padding,
+unquantized tensors, context/KV cache and execution workspace change
+the result. Verify actual tensor count, storage format, conversion
+quality and peak memory. Small models can fit in ordinary system RAM,
+but inference time and context capacity still need measurement.
+Pascal lacks modern tensor-core acceleration; FP16 storage savings
+do not automatically imply better compute throughput.
+
+05. PROPOSED EXECUTION DESIGN
+
+The objective is complementary capabilities, not blindly merge model
+weights. Start with separately benchmarked components connected
+through a model-neutral request/result contract. The production
+design may contain one native process with loaded libraries, but
+process boundaries remain open until actual interface review.
+
+  Native R2 request -> typed context + attributed source refs
+                    -> selected neural language operation
+                    -> proposed text/interpretation
+                    -> native context/owner decision and validation
+
+  Native frame -> measured features + optional neural feature vector
+               -> bounded visual observation with source/frame identity
+               -> native evidence owner
+
+Neural components should not own the native memory database or execute
+actions directly. Keep model output separate from evidence. Context
+assembly, attention, knowledge selection and persistence remain in
+R2. Reuse existing generation/ownership semantics. When a component
+cannot support a task, report the actual limitation; do not disguise
+it with a canned answer or an undisclosed larger model.
+
+Do not impose deterministic rules on every possible conversation.
+Use structured contracts for operations requiring reliable
+attribution and retain natural language generation for expression.
+An optional reference or claimed premise from model output is not
+authoritative until checked against supplied sources. Build tests for
+source identity, unsupported assertions, learned associations and
+new native observations rather than optimizing only chat scores.
+
+06. QUALIFICATION ORDER AND NEXT EXPERIMENT
+
+First establish a reviewed, pinned local model artifact cache, then
+execute the same small test suite across L01-L04 using appropriate
+prompts. Record actual parameter count, load time, peak RSS, token
+latency, context, output, reference formatting and failures. Start
+on CPU and only then evaluate a compatible GPU build. Do not require
+training from scratch. Avoid distributing any weights without review.
+
+For language, distinguish three tests:
+  capability: novel grammar, context and reasoning from supplied facts;
+  pretrained recall: what the model can supply without evidence;
+  attributed recall: changed synthetic source history changes output
+  while original native record remains intact.
+
+Test two distinct fictional households with opposing seasonal customs,
+then a corrected source revision and a query about an unknown past
+event. The same model should not treat its prior as a lived memory.
+Do not feed these synthetic histories to the real R2 as memories.
+
+For vision, build controlled fixtures and compare features before
+attempting semantic description. Test actual pretrained embeddings
+rather than equating deterministic pixel processing with vision AI.
+
+07. CURRENT LIMITATION
+
+The research execution environment has no cached pretrained model
+weights, Transformers and ONNX Runtime are not installed, and DNS
+resolution for Hugging Face failed. Therefore no real pretrained
+language or vision inference, model qualification, target hardware
+benchmark, artifact hash or model selection has been completed.
+The next step is obtaining authorized artifacts in a compatible
+test environment and building the reference evaluation harness.
+Do not claim the research probe is a functioning R2-Neural engine.
+
+=======================================================================
