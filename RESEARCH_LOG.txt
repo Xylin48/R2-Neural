@@ -42,3 +42,24 @@ AVX-compatible builds and CUDA 12.x sm_61 support. All provisional.
 Next: pin reviewed model artifacts and compatible reference runtime,
 create repeatable language qualification harness, run actual candidates.
 Keep the original R2 repository untouched.
+
+10 December 2026 — Repository-local development workspace
+User requested a persistent project workspace rather than relying on
+assistant-local downloads. Added workspace/README.md, models.json,
+.gitignore and acquire.py. Two provisional upstream commits and
+published weight digests are pinned. Actual published weights:
+TinyStories-8M 112 MB, SmolLM2-135M-Instruct 269 MB. Nominal parameter
+counts cannot be used to infer actual serialized checkpoint sizes.
+Both exceed ordinary GitHub file limits; remote LFS upload support is
+not exposed by the current connector. No binary artifact mirror exists.
+Network resolution and a direct pinned config.json download failed.
+The downloader is intended for a network-enabled checkout; no real
+weights were retrieved. Repository-local cache is ignored by Git.
+Test: local copy of acquire.py git blob 5f69e448a19b396081deabaca9fb2cd2fbeb7a2b; synthetic
+in-memory HTTP response fixtures exercised checksum rejection, fresh
+acquisition, receipt verification, cache reuse without network calls,
+modified ancillary file detection, interrupted fetch cleanup and
+reacquisition. All assertions passed, exit 0. No actual model inference.
+Single-writer checkout-local acquisition is the initial contract;
+concurrent acquisition and crash-durable filesystem guarantees are
+not established. No changes to the R2-3PO repository.
