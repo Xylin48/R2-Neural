@@ -7,7 +7,12 @@ native architecture the principal cognitive system while supplying it
 with small, already-trained neural capabilities.
 
 Read README.md and docs/workbook/R2_NEURAL_VOLUME_I.txt followed by
-R2_NEURAL_VOLUME_II.txt and R2_NEURAL_VOLUME_III.txt. Read the
+R2_NEURAL_VOLUME_II.txt through R2_NEURAL_VOLUME_VIII.txt in order.
+The 17 December revision governs source-level reconstruction: retain
+compatible pretrained parameters, extract coherent donor components,
+and adapt their surrounding code without requiring new training.
+Use whole-model references for equivalence, not as the final design.
+Read the
 RESEARCH_LOG.txt for actual experiments. Keep design proposals separate from verified
 results. The initial model selection is deliberately open. Do not assume
 that a small parameter count implies limited factual knowledge.
