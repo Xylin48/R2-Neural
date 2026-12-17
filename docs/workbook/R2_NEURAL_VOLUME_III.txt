@@ -4,6 +4,9 @@ INITIAL MODEL AND HARDWARE RESEARCH
 =======================================================================
 10 December 2026 | Research pass 01 | Provisional candidates
 
+REVISION 02 — 17 December 2026
+Preserve the historical candidate research and hardware constraints. Whole-model inference is a reference control for selective extraction, not the endpoint. Dated environment observations are historical. Volumes IV–VIII govern subsequent research.
+
 01. RESEARCH QUESTION
 
 Find existing trained components small enough for the target machine,
