@@ -88,3 +88,18 @@ DNS lookup of huggingface.co still failed; a direct pinned configuration
 URL also remained unavailable through the web/download route. No
 upstream bytes or real mirror committed. Public redistribution review
 and actual remote binary transfer remain pending. No R2-3PO changes.
+
+17 December 2026 — Pretrained reconstruction workbook research
+Reviewed existing Volumes I–III, README, READ_FIRST and historical log
+at 50e58c2450919282f4f6dd2449cb6a90ebda0768. Preserved all earlier
+experiment records and acquisition/mirror tools. Revised Volumes I–III
+and added IV–VIII. Consulted llama2.c native inference implementation,
+SmolLM2 model configuration listing, extracted Qwen vision encoder
+model card, timm architecture documentation and ShortGPT paper abstract.
+Published extraction is evidence of feasibility for that particular
+encoder, not a demonstrated R2-Neural component. Donor URLs are
+research leads until exact source and weight manifests are pinned.
+No downloaded weights, executed pretrained inference, native port,
+new training, numerical equivalence or target benchmarks in this pass.
+No model selected. Next: E01/E02 artifact and license qualification,
+then E03 frozen reference and E04 exact dependency/tensor audit.
