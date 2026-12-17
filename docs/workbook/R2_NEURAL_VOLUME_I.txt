@@ -4,6 +4,9 @@ FOUNDATION ARCHITECTURE AND DESIGN REQUIREMENTS
 =======================================================================
 10 December 2026 | Initial proposal
 
+REVISION 02 — 17 December 2026
+R2-Neural is a source-level reconstruction using selected donor code AND compatible pretrained parameters. Whole-model adapters are reference baselines, not the intended final engine. Preserve tensor semantics; redesign surrounding ownership, scheduling and interfaces. No additional training or learned alignment is a baseline dependency. Reject or defer incompatible candidates.
+
 01. PURPOSE AND DISTINCTION
 
 The project is not simply an attempt to build a smaller general-purpose
