@@ -103,3 +103,19 @@ No downloaded weights, executed pretrained inference, native port,
 new training, numerical equivalence or target benchmarks in this pass.
 No model selected. Next: E01/E02 artifact and license qualification,
 then E03 frozen reference and E04 exact dependency/tensor audit.
+
+17 December 2026 — Revision 03 original-engine research
+Creator clarified original source development followed by pretrained
+weight import; do not default to copying donor code. Reconciled all
+8 existing volumes and navigation; added IX and X. Verified published
+pinned language configs, safetensors format/schema, tokenizer pipeline,
+current Transformers Llama source listing, GPT-Neo documentation,
+Candle independent runtime precedent and Qwen/timm extraction docs.
+Historical raw reference retrieval failed; no complete pinned function
+audit. Derived expected SmolLM2 tensor count 134515008 and cache costs from
+configuration, not inspected weight bytes. No donor code imported,
+no additional training, inference, engine implementation or benchmark.
+E01–E12 and N01–N18 remain unchanged and unaccepted. Next actual
+artifact qualification and reference outputs; independent synthetic
+operator/loader work can proceed in parallel without claiming parity.
+No R2-3PO or main branch changes.
