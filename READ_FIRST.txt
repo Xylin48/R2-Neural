@@ -7,10 +7,11 @@ native architecture the principal cognitive system while supplying it
 with small, already-trained neural capabilities.
 
 Read README.md and docs/workbook/R2_NEURAL_VOLUME_I.txt followed by
-R2_NEURAL_VOLUME_II.txt through R2_NEURAL_VOLUME_VIII.txt in order.
-The 17 December revision governs source-level reconstruction: retain
-compatible pretrained parameters, extract coherent donor components,
-and adapt their surrounding code without requiring new training.
+R2_NEURAL_VOLUME_II.txt through R2_NEURAL_VOLUME_X.txt in order.
+The latest 17 December revision requires an original native engine:
+independently implement compatible mathematics and graph contracts,
+then import frozen pretrained tensors. Donor source is a research
+reference, not the default implementation. No new training.
 Use whole-model references for equivalence, not as the final design.
 Read the
 RESEARCH_LOG.txt for actual experiments. Keep design proposals separate from verified
