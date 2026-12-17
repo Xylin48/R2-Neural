@@ -1,0 +1,137 @@
+R2-NEURAL — VOLUME IX
+ORIGINAL ENGINE DESIGN AND OPERATOR CONTRACTS
+17 December 2026 | Revision 03 | Research specification, not implementation
+
+01 DESIGN AUTHORITY
+Write original native code from documented mathematics and independently
+specified interfaces. Donor implementations are reference oracles, not
+production dependencies. Do not claim a clean-room process: earlier
+research inspected upstream source. Record any actually reused code
+and its license separately. Preserve pretrained computations exactly
+where the goal is weight compatibility. Changes to network topology
+are experiments, not presumed compatible. No training baseline.
+
+02 ENGINE LAYERS
+A. Artifact reader: immutable input, validated shape/dtype/offsets,
+   independent provenance manifest and explicit architecture descriptor.
+B. Tensor substrate: row-major logical arrays; checked dimension
+   products; stride-aware views; ownership, alignment and lifetime;
+   scalar FP32 reference with optional FP64 oracle calculations.
+C. Operator library: affine projection, embedding gather, residual
+   addition, elementwise activation, norm, masked softmax, attention,
+   rotary position transform, pooling, convolution and image patching.
+   Implement only operations needed by qualified graphs first.
+D. Graph families: Llama-style decoder, GPT-Neo-style decoder, visual
+   encoder(s), optional paired semantic encoder. Each defines its own
+   exact tensor namespace and operator ordering.
+E. Request execution: prefill, incremental decode, per-request KV
+   storage, explicit context length and token budget, cancellation,
+   traceable errors and teardown. No model-owned persistent memory.
+F. Cognitive boundary: use Volume VII; native R2 owns source history,
+   action authority, learning records and selection. A common engine
+   does not require a shared hidden representation or vocabulary.
+
+03 ORIGINAL MATHEMATICAL SPECIFICATION
+Projection with row-major W[out,in]: y_i = sum_j W_ij*x_j + b_i
+where the bias is present only when required by the graph.
+LayerNorm: (x-mean(x))/sqrt(mean((x-mean(x))^2)+epsilon), followed
+by learned scale and bias as specified. RMSNorm: x/sqrt(mean(x^2)
++epsilon) times learned scale; these norms are not interchangeable.
+Stable softmax: subtract maximum of permitted scores, exponentiate,
+normalize over permitted positions only. All-masked row is an explicit
+unsupported/error case unless the reference specifies other behavior.
+GELU-new: 0.5*x*(1+tanh(sqrt(2/pi)*(x+0.044715*x^3))).
+SiLU: x/(1+exp(-x)). Gated MLP: down(SiLU(gate(x))*up(x)).
+Attention: Q,K,V projections, per-head scores, model-specific scale,
+causal/local/padding masks, softmax and weighted V; concatenate and
+output projection. GQA maps contiguous groups of query heads to one KV
+head. Never repeat KV storage merely because conceptual expansion
+exists; prove equivalent indexing. RoPE half-split uses pairs
+(x_i,x_(i+d/2)), angle pos*theta^(-2i/d), rotates those pairs in Q,K.
+Adjacent-pair convention requires an explicit compatible permutation.
+Do not rotate V. Use actual model-specific rotary scaling rules.
+These equations are original engineering descriptions of standard
+operators, not copied donor implementation code.
+
+04 FIRST LANGUAGE GRAPH: PROVISIONAL SMOLLM2 CONTRACT
+Pinned upstream config (same revision as workspace/models.json):
+https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/blob/83212e1e2b3cfd6958f3707877bb878945dea8ee/config.json
+576 hidden, 1536 MLP, 30 blocks, 9 query heads, 3 KV heads, head
+width 64, vocabulary 49152, context 8192, RoPE base 100000,
+RMS epsilon 1e-5, bias-free attention/MLP, tied token/output
+embeddings, SiLU; BF16 declared, actual tensor storage unverified.
+Provisional graph: embedding -> each block: RMSNorm, Q/K/V, RoPE,
+scaled causal GQA, output projection and residual; RMSNorm, gated
+MLP and residual; final RMSNorm and tied output projection.
+Confirm graph and names against the pinned reference implementation
+before accepting. Candidate tensor map (expected, not observed):
+embedding [49152,576]; each Q [576,576], K/V [192,576],
+O [576,576]; gate/up [1536,576], down [576,1536]; two norm
+vectors [576] per block; final norm [576]. Expected unique learned
+parameters: 134,515,008 (assuming no other tensors); actual header
+inventory determines truth. Separate optional buffers from parameters.
+Reference functions: current Transformers Llama rotate_half,
+apply_rotary_pos_emb, repeat_kv, eager_attention_forward.
+https://github.com/huggingface/transformers/blob/main/src/transformers/models/llama/modeling_llama.py
+Pinned historical v4.43.4 raw source retrieval failed; do not claim
+exact runtime version audit completed. Use original implementation
+as oracle only when a compatible environment and artifacts exist.
+
+05 SECOND LANGUAGE GRAPH: TINYSTORIES
+https://huggingface.co/roneneldan/TinyStories-8M/blob/8612e3b15c66ffa94eaa6ee0de5c96edd2d630af/config.json
+GPT-Neo, 256 hidden, 8 blocks, 16 heads (width 16), 50257
+vocabulary, learned positions 2048, alternating local/global with
+window 256, GELU-new, LayerNorm epsilon 1e-5, BOS/EOS 50256.
+Unlike Llama, learned position vectors are added to token embeddings.
+Use distinct graph and reference attention scaling; do not assume
+Llama's scaled dot product applies. Resolve null intermediate_size
+through the matching GPT-Neo implementation (likely 4*hidden but
+not accepted until confirmed). Confirm bias conventions, final norm,
+weight tying and exact mask boundaries. Token embedding alone exceeds
+nominal 8M name. Reference:
+https://huggingface.co/docs/transformers/v4.43.4/model_doc/gpt_neo
+No actual .bin tensor inventory inspected; require safe conversion
+and license review before importing. SmolLM2 first engineering
+candidate is an implementation-order decision, not final model choice.
+
+06 VISION AND SEMANTIC GRAPHS
+Compare deterministic observations and small MobileNet/DINO feature
+encoders before larger Qwen. Qwen extraction is independently
+corroborated by its publisher:
+https://huggingface.co/timm/qwen3_vit_306m_enc.qwen3_vl_4b
+https://huggingface.co/docs/timm/main/models/qwen3-vit
+The donor variant retains spatial merger and language-width projection.
+A feature vector alone does not caption an image. Native-grid
+features and projected features have distinct semantics. Study
+patch layout, temporal treatment, image resize/grid interpolation,
+position embeddings, axial rotary encoding, pre-norm blocks,
+merge order and output dimensions. timm source includes explicit
+checkpoint remapping, including temporal weight folding; validate
+this only for the static image case where applicable.
+https://github.com/huggingface/pytorch-image-models/blob/main/timm/models/qwen3_vit.py
+A Qwen projector to a donor decoder is not a universal adapter.
+CLIP paired encoders can score image/text similarity without aligning
+unrelated decoders; verify paired checkpoint, normalization and
+temperature. MiniLM sentence similarity is optional, not truth.
+Vision graph design remains open until artifact/contract qualification.
+
+07 EXECUTION AND MEMORY
+Use scalar CPU first; no AVX2/FMA3 requirement on Ivy Bridge.
+Keep immutable model storage separate from request scratch and
+cache. SmolLM2 nominal BF16 KV at full 8192 length, batch 1:
+2*30*8192*3*64*2 = 188,743,680 bytes (180 MiB);
+FP32 cache doubles this. At 2048 tokens BF16 cache is 45 MiB.
+Weight estimate based on expected parameter count is about 269 MB
+at 2 bytes each, excluding headers/metadata. These are estimates,
+not peak measurements. Use cache append invariants and never share
+mutable cache across independent requests. Compare prefill with
+token-by-token decode at each position. Optimize after parity;
+AVX, threading, quantization and optional compatible CUDA 12.x
+backend require separate resource and correctness evidence.
+
+08 DEVELOPMENT BOUNDARY
+No source code imported, trained or executed by this design volume.
+Original engine implementation is next after exact artifact and
+reference qualification. General scalar operator unit tests and
+manifest validation can proceed independently with synthetic data;
+never count those as pretrained capability evidence.
