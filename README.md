@@ -21,7 +21,16 @@ The model foundation is deliberately lightweight; the resulting system is not ne
 3. [Volume II: Model discovery and experiments](docs/workbook/R2_NEURAL_VOLUME_II.txt) — research protocol, model qualification and integration tests.
 
 4. [Volume III: Initial model and hardware research](docs/workbook/R2_NEURAL_VOLUME_III.txt) — source-backed provisional candidates and execution constraints.
-5. [Research log](RESEARCH_LOG.txt) — recorded results and limitations.
+5. [Volume IV](docs/workbook/R2_NEURAL_VOLUME_IV.txt) — Donor source and extraction.
+6. [Volume V](docs/workbook/R2_NEURAL_VOLUME_V.txt) — Frozen pretrained parameter contract.
+7. [Volume VI](docs/workbook/R2_NEURAL_VOLUME_VI.txt) — Native reconstruction and resources.
+8. [Volume VII](docs/workbook/R2_NEURAL_VOLUME_VII.txt) — Cognitive integration and experience authority.
+9. [Volume VIII](docs/workbook/R2_NEURAL_VOLUME_VIII.txt) — Qualification and acceptance.
+10. [Research log](RESEARCH_LOG.txt) — recorded results and limitations.
+
+## Reconstruction methodology
+
+Reuse selected donor source and compatible pretrained weights. Whole-model inference is a reference control, not the final architecture. Substantial native refactoring is permitted only while preserving the trained computation or establishing equivalent capability. No additional training or learned alignment is part of the baseline. See Volumes IV–VIII.
 
 ## Status
 
