@@ -4,6 +4,8 @@ MODEL DISCOVERY, QUALIFICATION AND EXPERIMENTS
 =======================================================================
 10 December 2026 | Proposed research protocol
 
+REVISION 03 — 17 December 2026: original R2-Neural source implementation is the primary method. Study donor architecture and mathematical contracts, independently implement compatible operators and execution graphs, then import frozen pretrained tensors. Earlier extraction/port language refers to the capability boundary and weight mapping, not a requirement to copy donor implementation code. Whole-model inference remains a reference. No mandatory additional training, learned alignment or arbitrary tensor transplantation. Volume IX specifies the original-engine design and Volume X specifies import/equivalence work. Existing cognitive and qualification requirements remain binding.
+
 REVISION 02 — 17 December 2026
 Retain N01–N18. Reference inference precedes extraction. Require donor-versus-port numerical equivalence, exact dependency closure, frozen parameter identity and interface tests. No-training failure is not permission to train. Volumes IV–VIII supplement the original qualification matrix.
 
