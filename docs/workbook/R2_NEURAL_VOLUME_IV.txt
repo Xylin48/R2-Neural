@@ -1,6 +1,8 @@
 R2-NEURAL — VOLUME IV
 17 December 2026 | Research and engineering requirements
 
+REVISION 03 — 17 December 2026: original R2-Neural source implementation is the primary method. Study donor architecture and mathematical contracts, independently implement compatible operators and execution graphs, then import frozen pretrained tensors. Earlier extraction/port language refers to the capability boundary and weight mapping, not a requirement to copy donor implementation code. Whole-model inference remains a reference. No mandatory additional training, learned alignment or arbitrary tensor transplantation. Volume IX specifies the original-engine design and Volume X specifies import/equivalence work. Existing cognitive and qualification requirements remain binding.
+
 DONOR SOURCE AND EXTRACTION
 01 Objective: reconstruct selected pretrained computational units, not a collection of model servers. Every unit must have a demonstrated capability, a closed dependency graph, and a license permitting the intended use. Whole-model reference execution is a control.
 02 Donor investigation register:
@@ -12,7 +14,7 @@ D05 Qwen vision (https://huggingface.co/timm/qwen3_vit_306m_enc.qwen3_vl_4b): pu
 D06 original DINO, MobileNetV3 from Volume III: smaller frozen visual alternatives; remove classifier only where feature boundary is verified. D07 CLIP https://github.com/openai/CLIP: paired image/text embedding spaces for grounded similarity; preserve paired encoders and preprocessing, normalization and score conventions. D08 MiniLM https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2: sentence embeddings; preserve tokenizer, attention-mask-aware pooling and normalization. Neither similarity nor classification establishes truth or personal knowledge.
 D09 Llama 3.1 https://github.com/meta-llama/llama-models: reference architecture, custom license; prefer permissively licensed equivalent mechanisms where appropriate. No unauthorized redistribution.
 03 Each donor record: exact commit, file/function, call graph, tensor names/shapes/dtypes/layout, operator semantics, ancillary assets, input/output contract, reference invocation, license for code AND weights, notice obligations, provenance and measured limitations. Pin before importing. Mutable upstream links here are discovery references, not frozen source manifests.
-04 Extraction procedure: run frozen original; capture intermediate and final outputs; select a coherent computational boundary; inventory transitive dependencies; import only needed code under recorded license; mechanically port with identical math; compare before optimizing; then refactor ownership/allocation/scheduling; repeat equivalence. Do not copy training infrastructure unless independently justified. No randomly initialized replacement layers, undisclosed adapters or fixed answers. If a boundary needs training, defer/reject.
+04 Extraction procedure: run frozen original; capture intermediate and final outputs; select a coherent computational boundary; inventory transitive dependencies; independently implement the documented math and interfaces; compare before optimizing; then refactor ownership/allocation/scheduling; repeat equivalence. Do not copy training infrastructure unless independently justified. No randomly initialized replacement layers, undisclosed adapters or fixed answers. If a boundary needs training, defer/reject.
 05 Research status: source locations and published extraction example identified; no donor downloaded, exact full function audit, parameter extraction or execution in this pass.
 
 06 PINNED LANGUAGE CONFIGURATION RECONCILIATION — 17 December 2026
@@ -46,7 +48,7 @@ rotates adjacent pairs with hard-coded base 10000. SmolLM2 needs
 100000 and the reference layout; either preserve half-split rotation
 or prove an equivalent Q/K permutation. Do not rotate V or change
 embedding ordering. Reference checkpoint layout and CLI state are not
-the R2 artifact or request contract. Retain arithmetic only after
+the R2 artifact or request contract. Retain mathematical contracts only after
 equivalence, replace allocation/ownership and file parsing with
 validated native interfaces. Shared kernels may serve GPT-Neo and
 Llama, but the decoder topology, norm, position and MLP differ.
