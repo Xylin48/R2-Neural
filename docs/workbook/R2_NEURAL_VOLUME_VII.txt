@@ -1,6 +1,8 @@
 R2-NEURAL — VOLUME VII
 17 December 2026 | Research and engineering requirements
 
+REVISION 03 — 17 December 2026: original R2-Neural source implementation is the primary method. Study donor architecture and mathematical contracts, independently implement compatible operators and execution graphs, then import frozen pretrained tensors. Earlier extraction/port language refers to the capability boundary and weight mapping, not a requirement to copy donor implementation code. Whole-model inference remains a reference. No mandatory additional training, learned alignment or arbitrary tensor transplantation. Volume IX specifies the original-engine design and Volume X specifies import/equivalence work. Existing cognitive and qualification requirements remain binding.
+
 COGNITIVE INTEGRATION AND EXPERIENCE AUTHORITY
 01 Preserve Volumes I–III and R2-3PO native source ownership. Before integration inspect actual text/vision inference callers, request context, lifecycle, cancellation, scheduler, cognitive evidence and persistence owners in a pinned R2 revision. Record exact file/function and interface constraints. This repository does not change the active R2 branch.
 02 Neural modules provide representations, interpretations and expression. Native systems own observations, source records, acquired knowledge, associations, reflection and authorized actions. Proposed typed result includes request ID, donor/artifact identity, observed input reference, result kind, uncertainty/unsupported status, source references and timing. A feature vector is not an event; a caption is not proof; an inference is not an acquired fact.
