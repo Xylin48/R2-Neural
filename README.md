@@ -26,11 +26,13 @@ The model foundation is deliberately lightweight; the resulting system is not ne
 7. [Volume VI](docs/workbook/R2_NEURAL_VOLUME_VI.txt) — Native reconstruction and resources.
 8. [Volume VII](docs/workbook/R2_NEURAL_VOLUME_VII.txt) — Cognitive integration and experience authority.
 9. [Volume VIII](docs/workbook/R2_NEURAL_VOLUME_VIII.txt) — Qualification and acceptance.
-10. [Research log](RESEARCH_LOG.txt) — recorded results and limitations.
+10. [Volume IX](docs/workbook/R2_NEURAL_VOLUME_IX.txt) — Original engine design and operator contracts.
+11. [Volume X](docs/workbook/R2_NEURAL_VOLUME_X.txt) — Weight import, equivalence and development sequence.
+12. [Research log](RESEARCH_LOG.txt) — recorded results and limitations.
 
 ## Reconstruction methodology
 
-Reuse selected donor source and compatible pretrained weights. Whole-model inference is a reference control, not the final architecture. Substantial native refactoring is permitted only while preserving the trained computation or establishing equivalent capability. No additional training or learned alignment is part of the baseline. See Volumes IV–VIII.
+Write R2-Neural's own native engine, informed by published neural architectures and reference implementations. Import compatible frozen pretrained weights after establishing exact mathematical and tensor contracts. Whole-model inference is a reference control, not the final architecture. Direct donor code reuse is not the default. No additional training or learned alignment is part of the baseline. See Volumes IV–VIII.
 
 ## Status
 
