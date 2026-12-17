@@ -4,6 +4,9 @@ MODEL DISCOVERY, QUALIFICATION AND EXPERIMENTS
 =======================================================================
 10 December 2026 | Proposed research protocol
 
+REVISION 02 — 17 December 2026
+Retain N01–N18. Reference inference precedes extraction. Require donor-versus-port numerical equivalence, exact dependency closure, frozen parameter identity and interface tests. No-training failure is not permission to train. Volumes IV–VIII supplement the original qualification matrix.
+
 01. DISCOVERY
 
 Investigate existing pretrained language generators, recurrent or
