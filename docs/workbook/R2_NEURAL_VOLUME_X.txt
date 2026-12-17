@@ -1,0 +1,124 @@
+R2-NEURAL — VOLUME X
+PRETRAINED WEIGHT IMPORT, EQUIVALENCE AND BUILD ORDER
+17 December 2026 | Revision 03 | Research specification
+
+01 IMPORT IS NOT TRAINING
+Training produces parameter tensors plus an architecture and token/
+preprocessing contract. Import transfers those tensors and recreates
+the required inference computation. No optimizer state, training
+dataset, loss function, backpropagation or gradient updates required
+for frozen inference. Importing tensors into an unrelated graph does
+not transfer capability. A common execution substrate can host
+multiple graph families without merging their representations.
+
+02 ARTIFACT ACQUISITION AND LICENSE
+Keep existing workspace/models.json, acquire.py and mirror.py.
+SmolLM2 pin 83212e1e2b3cfd6958f3707877bb878945dea8ee, published
+weight SHA256 5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c.
+TinyStories pin 8612e3b15c66ffa94eaa6ee0de5c96edd2d630af,
+published SHA256 22c355bfabebc1f6c861b3f5d7a801e96c7f6da4af4bb0f7780096ab82ea6716.
+These are registry values, not locally verified downloads. Verify
+every ancillary file, config, tokenizer, generation settings, code
+license and checkpoint license. No public mirror until redistribution
+rights reviewed. Record source revision and exact file identities;
+do not fetch mutable latest implicitly. SmolLM2 pinned config page
+declares Apache-2.0; review complete license/notices. TinyStories
+weight redistribution remains unresolved. Existing binary split
+mirror is only byte transport, not authorization to publish weights.
+
+03 SAFETENSORS READER SPECIFICATION
+Reference: https://github.com/safetensors/safetensors
+Schema: https://github.com/safetensors/safetensors/blob/main/docs/safetensors.schema.json
+Format: unsigned little-endian 64-bit header size, bounded UTF-8 JSON
+header, contiguous tensor bytes. Each descriptor has dtype, shape,
+and half-open data offsets relative to the start of the data region,
+not the file start. Optional metadata is not a tensor. Validate file
+length and header before parse, reject duplicate keys, negative or
+noninteger dimensions, overflowing products, unsupported dtype, wrong
+byte size, overlaps and unindexed data. Handle zero-size and scalar
+tensors explicitly per supported contract. For shards verify index
+and file digests, unique mapping and complete declared inventory.
+Use checked conversions to size_t; publish model only after complete
+validation. Map read-only or copy into owned storage with documented
+lifetime. Refuse untrusted pickle or remote model code. TinyStories
+legacy .bin conversion requires a separately reviewed restricted
+reference environment and verified output; record mapping and hashes.
+No executable deserialization in native engine.
+
+04 NATIVE MAPPING CONTRACT
+Manifest per tensor: source name, shape, dtype, byte range, hash;
+destination graph name, dimensions, layout and transform; expected
+consumer(s), tied aliases and required/optional reason. Unchanged
+weights are immutable. A transpose or Q/K permutation must be
+recorded and verified as a bijection with inverse; no unrecorded
+value changes. BF16->FP32 conversion preserves represented finite
+values; keep original bytes. Quantization changes numeric values
+and needs its own derived artifact and quality verification.
+Check model-wide completeness and no duplicate ownership. Do not
+silently allocate random values for missing tensors. First mapping
+candidate is Volume IX SmolLM2; exact safetensors header still needed.
+
+05 TOKENIZATION AND PREPROCESSING
+https://huggingface.co/docs/tokenizers/main/guides/pipeline
+Preserve normalizer, pre-tokenizer, learned merge ranks, vocabulary,
+byte mapping, added tokens, postprocessing and decoder. Model
+configuration alone is insufficient. Record chat-template rendering
+separately from token encoding and generation policy. Golden tests:
+empty text, leading/trailing spaces, repeated whitespace, contractions,
+Unicode composed/decomposed forms, emoji, punctuation, literal
+special-token text, unknown/byte handling and multi-turn formatting.
+Compare exact token ID sequences and decoded output against reference.
+Image fixtures require pixel/channel order, resize/interpolation,
+normalization, grid/patch layout and source identity parity.
+
+06 REFERENCE AND DIFFERENTIAL VERIFICATION
+Run trusted pinned reference in evaluation mode, fixed inputs, no
+training/dropout, known dtype/device, captured model/tokenizer hashes.
+Record token IDs, embeddings, each norm, Q/K/V, rotary outputs,
+mask, attention outputs, MLP, residuals, final logits and cache
+where practical. Use tiny synthetic arrays for primitive proofs
+and actual frozen weights for capability parity. Separate numerical
+tolerance from behavioral quality. Proposed FP32 starting tolerance
+for small well-conditioned primitives: atol=1e-6, rtol=1e-5; validate
+against independent double-precision oracle before freezing.
+Full model tolerances depend on accumulation, dtype and reference;
+derive and freeze prior to evaluation, not after seeing failures.
+Check max absolute/relative error, finite values, cosine where useful,
+logit rankings, top-k and greedy continuation; near ties may change
+tokens even with small numeric error, so retain margins and traces.
+Use full-prefix versus cached decode, local window edges, context
+limit, GQA group mapping, position zero/one/large, malformed shapes
+and multiple independent requests. Preserve failed cases.
+Synthetic operator success does not establish pretrained inference;
+donor parity does not establish R2 cognitive quality.
+
+07 IMPLEMENTATION WORK PACKAGES (MAP EXISTING E01–E12)
+P1 E01/E02: provenance/licensing and pinned actual artifacts.
+P2 E03/E04: original frozen reference and exact graph/tensor contracts.
+P3 E05: original native checked loader and model registry.
+P4 E06: tokenizer/preprocessor parity.
+P5 E07: original scalar operators, graph, prefill/decode and parity.
+P6 E08: measured CPU optimization, optional quantized/GPU paths.
+P7 E09: independently qualified vision/semantic graph and explicit
+   interfaces; no learned alignment. Add only necessary capabilities.
+P8 E10/E11: native cognitive source authority and compatibility,
+   exact R2 interface review, reversible isolated integration.
+P9 E12 and N01–N18: actual target resource and behavioral qualification.
+These work packages organize existing criteria, not new percentage
+denominators. P1/P2 may proceed alongside synthetic P3/P5 primitives
+when real artifacts unavailable; do not claim real graph acceptance.
+No production deployment or R2-3PO modifications authorized.
+
+08 CURRENT EVIDENCE AND BLOCKERS
+Reviewed published pinned configurations for both language candidates,
+official safetensors format/schema, tokenization documentation,
+current Transformers Llama function listing, Qwen extracted model
+card and timm implementation listing. Historical raw reference
+source fetches failed; no exact runtime code audit or weight bytes
+obtained. No new inference, training, native implementation,
+target benchmarks or acceptance credit in this revision.
+Independent-engine precedent: https://github.com/huggingface/candle
+demonstrates another runtime implementation loading pretrained
+architectures; not proof that R2-Neural is already compatible.
+Next: actual artifact access and license closure, reference outputs,
+exact tensor inventory, original scalar implementation and tests.
